@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: black;
+}
+
+main {
+    height: 550px;
+    width: 520px;
+    padding: 10px 20px;
+    background-color: #282726;
+    border-radius: 10px;
+    box-shadow: 0px 4px 3px 0px rgb(33, 32, 32);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    font-family: "Hanken Grotesk", sans-serif;
+    color: white;
+}
+
+header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header > h1 {
+    text-align: center;
+    font-size: 25px;
+    color: #F9F4DA;
+}
+
+header > p {
+    text-align: center;
+    width: 80%;
+    margin-top: 20px;
+}
+
+.programming-languages-container {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.language {
+    position: relative;
+    padding: 3px 5px;
+    border-radius: 3px;
+    color: black;
+    font-weight: 700;
+}
+
+.language > .image-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.language > .image-container > .screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    border-radius: 3px;
+    z-index: 0;
+    background-color: black;
+    opacity: 0.5;
+}
+
+.language > .image-container > img {
+    object-fit: cover;
+    width: 22px;
+    z-index: 1;
+}
+
+.interactive-text {
+    color: white;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 80%;
+    height: 50px;
+    border-radius: 8px;
+    margin: 5px auto 22px;
+    font-weight: 600;
+}
+
+.user-answer-display {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    column-gap: 5px;
+}
+
+.user-answer-display > .answer-boxes {
+    width: 40px;
+    height: 38px;
+    border-bottom: 2px solid white;
+    border-radius: 4px 4px 0px 0px;
+    background-color: #323232;
+    margin-top: 23px;
+    font-family: "Hanken Grotesk", sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 85%;
+}
+
+.guess-button {
+    width: 34px;
+    height: 33px;
+    border-radius: 4px;
+    background-color: rgba(240, 202, 50, 1);
+    border: 2px solid black;
+    box-shadow: 0px 1px 1px 0px rgb(253, 232, 150);
+    font-weight: 600;
+    font-size: 18px;
+}
+
+.guess-button.right-answer {
+    background-color: rgb(92, 209, 45);
+}
+
+.guess-button.wrong-answer {
+    background-color: rgb(214, 23, 23);
+}
+
+.guess-button:hover {
+    background-color: rgba(240, 202, 50, 0.8);
+    transform: scale(1.15);
+    box-shadow: 0px 0px 2px 1px rgb(231, 212, 240); 
+}
+
+.guess-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.guess-button:disabled:hover {
+    transform: unset;
+    box-shadow: unset;
+}
+
+.newgame-button {
+    position: relative;
+    white-space: nowrap;
+    width: auto;
+    border-radius: 6px;
+    background-color: rgb(56, 56, 56);
+    padding: 8px 15px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    transition: transform 0.3s ease-in-out;
+}
+
+.newgame-button::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(100% + 5px);
+    height: calc(100% + 5px); 
+    border-radius: 6px;
+    background: linear-gradient(45deg, #FF0000, #FF7300, #FFFB00, #48FF00,#00FFD5, #002BFF, #FF00C8, #FF0000);
+    background-size: 600%;
+    animation: glowing 20s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes glowing {
+    0% {
+        background-position: 0 0;
+    } 50% {
+        background-position: 600% 0;
+    } 100% {
+        background-position: 0 0;
+    }
+}
+
+.newgame-button:hover {
+    background: transparent;
+    transform: scale(1.1);
+}
+
+

@@ -1,0 +1,1 @@
+This is a project making a hangman-style game using React framework.
